@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind - Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../css/admin_dash.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Document Intelligence</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-item active" data-page="Dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="Documents">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="User Management">
+                <i class="fa-regular fa-user"></i>
+                <span>User Management</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="Department & Class">
+                <i class="fa-solid fa-users"></i>
+                <span>Department & Class</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="Timetable">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Timetable</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="Syllabus">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Syllabus</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="AI Query History">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI Query History</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="Settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search..."
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="profile-button" id="profileButton">
+
+                    <div class="admin-avatar">
+                        AD
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>Admin</strong>
+
+                        <span>System Admin</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-header">
+
+                        <div class="dropdown-avatar">
+                            AD
+                        </div>
+
+                        <div>
+                            <strong>Admin</strong>
+                            <span>System Admin</span>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <a href="profile.html">
+                        <i class="fa-regular fa-user"></i>
+                        Profile
+                    </a>
+
+                    <a href="profile.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+
+                    <a href="#" id="dropdownLogout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE ================= -->
+
+        <div class="page-content">
+
+
+            <!-- PAGE TITLE -->
+
+            <section class="page-title">
+
+                <h1>Dashboard Overview</h1>
+
+            </section>
+
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card" style="cursor: pointer;" onclick="window.location.href='user_management.html'" title="Click to manage all users">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>Total Users</span>
+                        <strong id="statTotalUsers">0 Users</strong>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>Total Documents</span>
+
+                        <strong id="statTotalDocs">0</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>Departments</span>
+
+                        <strong id="statTotalDepts">0</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>Classes</span>
+
+                        <strong id="statTotalClasses">0</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= QUICK ACTIONS ================= -->
+            <section class="section-block quick-actions-container">
+
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-bolt" style="color: #3b82f6;"></i> Quick Actions</h2>
+                    <p>Essential administrative tools & management shortcuts</p>
+                </div>
+
+                <div class="actions-grid">
+
+                    <button class="action-card" data-action="upload">
+                        <div class="card-top-row">
+                            <div class="action-icon blue-gradient">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div class="arrow-indicator">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Upload Document</h3>
+                            <p>Upload & extract PDF notes, syllabus or student marksheets</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card" data-action="users">
+                        <div class="card-top-row">
+                            <div class="action-icon green-gradient">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div class="arrow-indicator">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Manage Users</h3>
+                            <p>Add, manage & configure student or faculty accounts</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card" data-action="access">
+                        <div class="card-top-row">
+                            <div class="action-icon purple-gradient">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="arrow-indicator">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Assign Access</h3>
+                            <p>Set departmental & class access controls for staff</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card" data-action="logs">
+                        <div class="card-top-row">
+                            <div class="action-icon amber-gradient">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div class="arrow-indicator">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>View System Logs</h3>
+                            <p>Review system audit logs & AI search query history</p>
+                        </div>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- REGISTERED SYSTEM USERS OVERVIEW -->
+            <section class="section-block" style="margin-top: 24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <div>
+                        <h2 style="font-size:20px; font-weight:700; color:#0f172a; margin:0;"><i class="fa-solid fa-users" style="color:#0084ff;"></i> Registered System Users</h2>
+                        <p style="font-size:13px; color:#64748b; margin-top:4px;">All active Students, Faculty, HODs, and Administrators under your management</p>
+                    </div>
+                    <a href="user_management.html" style="display:inline-flex; align-items:center; gap:6px; background:#0084ff; color:#fff; padding:10px 18px; border-radius:10px; font-weight:600; font-size:13px; text-decoration:none;">
+                        <i class="fa-solid fa-user-plus"></i> Manage & Add Users
+                    </a>
+                </div>
+
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                    <table style="width:100%; border-collapse:collapse; text-align:left; font-size:14px;">
+                        <thead>
+                            <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0; color:#64748b; font-weight:600;">
+                                <th style="padding:14px 18px;">SIS ID</th>
+                                <th style="padding:14px 18px;">Full Name & Email</th>
+                                <th style="padding:14px 18px;">Role</th>
+                                <th style="padding:14px 18px;">Department</th>
+                                <th style="padding:14px 18px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding:24px; color:#94a3b8;">
+                                    Loading registered users from PostgreSQL database...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastText">
+            Done
+        </span>
+
+    </div>
+
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/admin_dash.js"></script>
+
+</body>
+</html>

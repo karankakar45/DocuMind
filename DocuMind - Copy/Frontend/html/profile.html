@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind - Profile / Settings</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Ask AI</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-user"></i>
+                <span>User Management</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Department &amp; Class</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Timetable</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Syllabus</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>AI Query History</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item logout">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             BREADCRUMB
+        ================================================== -->
+
+        <div class="breadcrumb">
+
+            <a href="#">
+                Dashboard
+            </a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>
+                Profile / Settings
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             PAGE LAYOUT
+        ================================================== -->
+
+        <div class="profile-layout">
+
+
+            <!-- =================================================
+                 LEFT PROFILE CARD
+            ================================================== -->
+
+            <aside class="profile-summary">
+
+                <div class="profile-avatar-large"></div>
+
+                <h2></h2>
+
+                <p></p>
+
+            </aside>
+
+
+            <!-- =================================================
+                 RIGHT CONTENT
+            ================================================== -->
+
+            <section class="profile-content">
+
+                <h1>
+                    Profile / Settings
+                </h1>
+
+
+                <!-- =================================================
+                     MY PROFILE
+                ================================================== -->
+
+                <section class="profile-section">
+
+                    <!-- Section Header -->
+
+                    <div class="section-header">
+
+                        <div class="section-title">
+
+                            <i class="fa-solid fa-chevron-down"></i>
+
+                            <h2>
+                                My Profile
+                            </h2>
+
+                        </div>
+
+                        <button
+                            class="edit-profile-btn"
+                            id="editProfileBtn"
+                        >
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit Profile
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Profile Information -->
+
+                    <div class="profile-information">
+
+
+                        <!-- Personal Details -->
+
+                        <div class="personal-details">
+
+                            <h3>
+                                Personal Details
+                            </h3>
+
+
+                            <div class="details-grid">
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Full name
+                                    </span>
+
+                                    <strong></strong>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        SIS ID
+                                    </span>
+
+                                    <strong></strong>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Email Address
+                                    </span>
+
+                                    <strong></strong>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Role
+                                    </span>
+
+                                    <strong></strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Divider -->
+
+                            <div class="profile-divider"></div>
+
+
+                            <!-- Academic Details -->
+
+                            <div class="academic-header">
+
+                                <h3>
+                                    Academic Details
+                                </h3>
+
+                                <a href="#" id="transcriptLink">
+                                    Transcript View
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+
+                            <div class="academic-details">
+
+
+                                <!-- Department -->
+
+                                <div class="academic-item">
+
+                                    <div class="academic-icon blue">
+                                        <i class="fa-regular fa-user"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            Department
+                                        </span>
+
+                                        <strong>
+                                            TY CSE
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Semester -->
+
+                                <div class="academic-item">
+
+                                    <div class="academic-icon orange">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            Semester
+                                        </span>
+
+                                        <strong>
+                                            V
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ID -->
+
+                                <div class="academic-item">
+
+                                    <div class="academic-icon green">
+                                        <i class="fa-regular fa-id-card"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            ID
+                                        </span>
+
+                                        <strong id="academicId"></strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Emergency Contact -->
+
+                            <div class="emergency-contact">
+
+                                <h3>
+                                    Emergency contact
+                                </h3>
+
+                                <span id="emergencyPhone"></span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Profile Image -->
+
+                        <div class="profile-image-section">
+
+                            <h3 id="profileRightName"></h3>
+
+                            <div class="profile-avatar-large"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     ACCOUNT SETTINGS
+                ================================================== -->
+
+                <section class="settings-section">
+
+                    <h2>
+                        Account Settings
+                    </h2>
+
+
+                    <div class="settings-card">
+
+
+                        <!-- Password -->
+
+                        <div class="setting-row">
+
+                            <div class="setting-left">
+
+                                <div class="setting-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+
+                                <span>
+                                    Password
+                                </span>
+
+                            </div>
+
+                            <button
+                                class="change-btn"
+                                id="changePasswordBtn"
+                            >
+                                Change
+                            </button>
+
+                        </div>
+
+
+                        <!-- Email Notifications -->
+
+                        <div class="setting-row">
+
+                            <div class="setting-left">
+
+                                <div class="setting-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+
+                                <span>
+                                    Email Notifications
+                                </span>
+
+                            </div>
+
+
+                            <div class="toggle-group">
+
+                                <button
+                                    class="toggle active"
+                                    data-setting="email"
+                                >
+                                    <span></span>
+                                </button>
+
+                                <button
+                                    class="toggle active"
+                                    data-setting="notification"
+                                >
+                                    <span></span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Account Privacy -->
+
+                        <div class="setting-row">
+
+                            <div class="setting-left">
+
+                                <div class="setting-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+
+                                <span>
+                                    Account Privacy
+                                </span>
+
+                            </div>
+
+                            <button
+                                class="privacy-btn"
+                                id="privacyBtn"
+                            >
+                                Privacy settings
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+
+                        <!-- Subscription -->
+
+                        <div class="setting-row">
+
+                            <div class="setting-left">
+
+                                <div class="setting-icon">
+                                    <i class="fa-regular fa-credit-card"></i>
+                                </div>
+
+                                <span>
+                                    Subscription &amp; Billing
+                                </span>
+
+                            </div>
+
+
+                            <div class="subscription-info">
+
+                                <div>
+
+                                    <strong>
+                                        DocuMind service
+                                    </strong>
+
+                                    <small>
+                                        DocuMind service plans for DocuMind service
+                                    </small>
+
+                                </div>
+
+                                <strong>
+                                    Student Premium
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- API Access -->
+
+                        <div class="setting-row">
+
+                            <div class="setting-left">
+
+                                <div class="setting-icon">
+                                    <i class="fa-solid fa-gears"></i>
+                                </div>
+
+                                <span>
+                                    API Access
+                                </span>
+
+                            </div>
+
+                            <button
+                                class="arrow-btn"
+                                id="apiBtn"
+                            >
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         EDIT PROFILE MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="editModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2>
+                    Edit Profile
+                </h2>
+
+                <button
+                    class="close-modal"
+                    id="closeModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Full Name"
+                >
+
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="emailInput"
+                    placeholder="Email Address"
+                >
+
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="text"
+                    id="phoneInput"
+                    placeholder="Phone Number"
+                >
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    class="cancel-btn"
+                    id="cancelModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="save-btn"
+                    id="saveProfile"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/profile.js"></script>
+
+</body>
+
+</html>

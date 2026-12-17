@@ -1,0 +1,88 @@
+/* =========================================================
+   DOCUMIND - USER MANAGEMENT STANDALONE PAGE CSS
+   ========================================================= */
+
+.um-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.um-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.um-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.um-add-btn {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.um-add-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.um-add-card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.um-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.um-form-grid label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.um-form-grid input,
+.um-form-grid select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.um-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.um-badge.blue { background: #dbeafe; color: #1e40af; }
+.um-badge.purple { background: #f3e8ff; color: #6b21a8; }
+.um-badge.orange { background: #ffedd5; color: #9a3412; }
+.um-badge.dark { background: #0f172a; color: #ffffff; }
+.um-badge.green { background: #dcfce7; color: #166534; }

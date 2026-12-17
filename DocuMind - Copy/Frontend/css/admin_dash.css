@@ -1,0 +1,856 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sidebar: #062d63;
+    --sidebar-light: #0b3b78;
+
+    --primary: #126de5;
+    --primary-dark: #0755b9;
+
+    --background: #f5f9fe;
+
+    --white: #ffffff;
+
+    --text: #102f60;
+    --text-dark: #08285b;
+
+    --muted: #7087a7;
+
+    --border: #dce8f5;
+
+    --green: #35c48b;
+    --purple: #8755e8;
+    --orange: #f2a623;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   SAME SIZE AS STUDENT DASHBOARD
+========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 272px;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #062d63 0%,
+            #062958 100%
+        );
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 50;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo-section {
+    height: 86px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 17px 28px;
+
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 47px;
+
+    border-radius: 7px;
+
+    background: white;
+    color: #1472df;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.logo-text h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.logo-text p {
+    font-size: 11px;
+    color: #a9c3e4;
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+========================================================= */
+
+.sidebar-nav {
+    padding: 25px 12px;
+}
+
+.nav-item {
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 0 19px;
+
+    margin-bottom: 5px;
+
+    color: #e2edfb;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.nav-item i {
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 19px;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+    background:
+        linear-gradient(
+            90deg,
+            #1477ee,
+            #1267d4
+        );
+
+    box-shadow:
+        0 5px 14px rgba(0, 85, 190, 0.3);
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+========================================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding: 20px 12px 25px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.13);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    margin-left: 272px;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+   SAME AS STUDENT DASHBOARD
+========================================================= */
+
+.topbar {
+    height: 78px;
+
+    background: white;
+
+    border-bottom:
+        1px solid #e3edf8;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 40;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+    width: 530px;
+    height: 45px;
+
+    border:
+        1px solid #d8e4f1;
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 16px;
+
+    background: #fff;
+}
+
+.search-box i {
+    color: #6c87a8;
+
+    font-size: 17px;
+
+    margin-right: 14px;
+}
+
+.search-box input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: var(--text);
+}
+
+.search-box input::placeholder {
+    color: #7890ad;
+}
+
+
+/* =========================================================
+   TOP RIGHT
+========================================================= */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    position: relative;
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+========================================================= */
+
+.profile-button {
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    color: var(--text);
+
+    padding: 5px;
+}
+
+.admin-avatar {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dceeff,
+            #c8e3ff
+        );
+
+    color: #1768c5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+
+    font-size: 14px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+
+    text-align: left;
+
+    gap: 3px;
+}
+
+.profile-info strong {
+    font-size: 14px;
+}
+
+.profile-info span {
+    color: #7288a5;
+    font-size: 12px;
+}
+
+.profile-button > i {
+    font-size: 12px;
+
+    color: #6b84a4;
+
+    margin-left: 5px;
+}
+
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: 62px;
+    right: 0;
+
+    width: 230px;
+
+    background: white;
+
+    border:
+        1px solid #dbe7f3;
+
+    border-radius: 10px;
+
+    padding: 13px;
+
+    box-shadow:
+        0 15px 40px rgba(27, 68, 112, 0.14);
+
+    display: none;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.dropdown-header {
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+    padding: 5px;
+}
+
+.dropdown-avatar {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #dceeff;
+
+    color: #1768c5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.dropdown-header div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.dropdown-header span {
+    font-size: 11px;
+    color: #7a8fa9;
+}
+
+.profile-dropdown hr {
+    border: none;
+
+    border-top:
+        1px solid #e7edf4;
+
+    margin: 10px 0;
+}
+
+.profile-dropdown a {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 8px;
+
+    color: #365474;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    border-radius: 6px;
+}
+
+.profile-dropdown a:hover {
+    background: #f1f6fc;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+   SAME AS STUDENT DASHBOARD
+========================================================= */
+
+.page-content {
+    padding: 25px 28px 45px;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.page-title {
+    margin-bottom: 23px;
+}
+
+.page-title h1 {
+    font-size: 30px;
+
+    color: #082b60;
+
+    font-weight: 750;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 17px;
+
+    margin-bottom: 31px;
+}
+
+.stat-card {
+    min-height: 105px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 16px 18px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    flex-shrink: 0;
+}
+
+.stat-icon.blue {
+    background: #e0efff;
+    color: #1972df;
+}
+
+.stat-icon.green {
+    background: #ddf8ed;
+    color: #2db985;
+}
+
+.stat-icon.orange {
+    background: #fff0d3;
+    color: #eea016;
+}
+
+.stat-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.stat-info span {
+    color: #6d85a5;
+
+    font-size: 13px;
+}
+
+.stat-info strong {
+    font-size: 20px;
+
+    color: #092d65;
+}
+
+
+/* =========================================================
+   DASHBOARD GRID
+========================================================= */
+
+/* =========================================================
+   QUICK ACTIONS SECTION (ENHANCED & ATTRACTIVE)
+========================================================= */
+
+.quick-actions-container {
+    margin-bottom: 32px;
+}
+
+.quick-actions-container .section-header {
+    margin-bottom: 18px;
+}
+
+.quick-actions-container .section-header h2 {
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.quick-actions-container .section-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.action-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 20px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 165px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background 0.25s ease;
+}
+
+.action-card[data-action="upload"]:hover::before { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+.action-card[data-action="users"]:hover::before { background: linear-gradient(90deg, #10b981, #059669); }
+.action-card[data-action="access"]:hover::before { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+.action-card[data-action="logs"]:hover::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+}
+
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.action-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #ffffff;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.action-card:hover .action-icon {
+    transform: scale(1.08);
+}
+
+.blue-gradient {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+.green-gradient {
+    background: linear-gradient(135deg, #10b981, #047857);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+}
+
+.purple-gradient {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
+}
+
+.amber-gradient {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+}
+
+.arrow-indicator {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.action-card:hover .arrow-indicator {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.card-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.card-content p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    background: #092f68;
+
+    color: white;
+
+    padding: 13px 19px;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+
+    transition: 0.25s;
+
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .search-box {
+        width: 400px;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 80px;
+    }
+
+    .logo-section {
+        justify-content: center;
+
+        padding: 15px;
+    }
+
+    .logo-text,
+    .nav-item span {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+
+        padding: 0;
+    }
+
+    .main-content {
+        margin-left: 80px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+}

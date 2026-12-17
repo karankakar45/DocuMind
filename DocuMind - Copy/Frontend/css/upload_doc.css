@@ -1,0 +1,1131 @@
+/* =========================================================
+   DOCUMIND - DOCUMENT UPLOAD PAGE
+   Full UI stylesheet
+   Matched with Student / Admin Dashboard scale
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background-color: #f5f9fe;
+    color: #16375f;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   2. COLOR VARIABLES
+   ========================================================= */
+
+:root {
+    --primary-blue: #126de5;
+    --primary-blue-dark: #0d5fc8;
+
+    --sidebar-blue: #062d63;
+    --sidebar-dark: #052957;
+
+    --background: #f5f9fe;
+
+    --white: #ffffff;
+
+    --text-dark: #12345f;
+    --text-medium: #496887;
+    --text-light: #7890aa;
+
+    --border: #dce7f3;
+    --border-dark: #c9d9e9;
+
+    --danger: #e53935;
+
+    --success: #27ae76;
+}
+
+
+/* =========================================================
+   3. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 272px;
+    height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        var(--sidebar-blue) 0%,
+        var(--sidebar-dark) 100%
+    );
+
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1000;
+}
+
+
+/* =========================================================
+   4. LOGO SECTION
+   ========================================================= */
+
+.logo-section {
+    height: 88px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 15px 25px;
+
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffff;
+
+    border-radius: 7px;
+
+    color: var(--primary-blue);
+
+    font-size: 25px;
+
+    flex-shrink: 0;
+}
+
+.logo-text h2 {
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.logo-text p {
+    margin-top: 3px;
+
+    color: #aac5e7;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   5. SIDEBAR NAVIGATION
+   ========================================================= */
+
+.sidebar-nav {
+    padding: 15px 12px;
+}
+
+.nav-item {
+    width: 100%;
+    height: 51px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 17px;
+
+    margin-bottom: 5px;
+
+    gap: 17px;
+
+    border-radius: 8px;
+
+    color: #e5eef9;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+.nav-item i {
+    width: 21px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        90deg,
+        #1476e8,
+        #1167d8
+    );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 15px rgba(0, 85, 190, 0.28);
+}
+
+
+/* =========================================================
+   6. SIDEBAR BOTTOM
+   ========================================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding: 18px 12px 24px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================================
+   7. MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 272px;
+
+    min-height: 100vh;
+
+    background-color: var(--background);
+}
+
+
+/* =========================================================
+   8. TOPBAR
+   ========================================================= */
+
+.topbar {
+    width: 100%;
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    background-color: #ffffff;
+
+    border-bottom:
+        1px solid #e2ebf5;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 500;
+}
+
+
+/* =========================================================
+   9. SEARCH BOX
+   ========================================================= */
+
+.search-box {
+    width: 530px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 16px;
+
+    background-color: #ffffff;
+
+    border:
+        1px solid #d7e3ef;
+
+    border-radius: 8px;
+}
+
+.search-box i {
+    margin-right: 14px;
+
+    color: #6f88a5;
+
+    font-size: 17px;
+}
+
+.search-box input {
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #244b70;
+
+    font-family: inherit;
+
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #7d93ab;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   10. PROFILE SECTION
+   ========================================================= */
+
+.topbar-right {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: inherit;
+}
+
+.admin-avatar {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #dceeff;
+
+    color: #1768c5;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 3px;
+}
+
+.profile-info strong {
+    color: #18385f;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-info span {
+    color: #7b91a9;
+
+    font-size: 12px;
+}
+
+.profile-button > i {
+    margin-left: 5px;
+
+    color: #7189a5;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   11. PROFILE DROPDOWN
+   ========================================================= */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: 62px;
+    right: 0;
+
+    width: 245px;
+
+    padding: 14px;
+
+    background-color: #ffffff;
+
+    border:
+        1px solid #dbe6f1;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 35px rgba(20, 65, 110, 0.14);
+
+    display: none;
+
+    z-index: 2000;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 6px;
+}
+
+.dropdown-avatar {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #dceeff;
+
+    color: #1768c5;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dropdown-header div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.dropdown-header strong {
+    color: #18385f;
+
+    font-size: 14px;
+}
+
+.dropdown-header span {
+    color: #7a90a8;
+
+    font-size: 11px;
+}
+
+.profile-dropdown hr {
+    border: none;
+
+    border-top:
+        1px solid #e6edf4;
+
+    margin: 11px 0;
+}
+
+.profile-dropdown a {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 9px;
+
+    color: #395775;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background-color: #f2f7fc;
+}
+
+
+/* =========================================================
+   12. PAGE CONTENT
+   ========================================================= */
+
+.page-content {
+    width: 100%;
+
+    padding: 30px 28px 45px;
+}
+
+
+/* =========================================================
+   13. PAGE TITLE
+   ========================================================= */
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    color: #092f65;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    margin-bottom: 7px;
+}
+
+.page-title p {
+    color: #7188a4;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   14. UPLOAD CARD
+   ========================================================= */
+
+.upload-card {
+    width: 100%;
+
+    padding: 25px;
+
+    background-color: #ffffff;
+
+    border:
+        1px solid #dce7f2;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 8px rgba(32, 75, 120, 0.03);
+}
+
+
+/* =========================================================
+   15. DROP AREA
+   ========================================================= */
+
+.drop-area {
+    width: 100%;
+    height: 265px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: #fbfdff;
+
+    border:
+        1.5px dashed #bed0e3;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.drop-area:hover {
+    background-color: #f7fbff;
+
+    border-color: #4a91e6;
+}
+
+.drop-area.dragover {
+    background-color: #f2f8ff;
+
+    border-color: #126de5;
+}
+
+
+/* =========================================================
+   16. UPLOAD ICON
+   ========================================================= */
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 10px;
+
+    color: #1975dc;
+
+    font-size: 42px;
+}
+
+
+/* =========================================================
+   17. DROP AREA TEXT
+   ========================================================= */
+
+.drop-area h3 {
+    margin-bottom: 10px;
+
+    color: #355979;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+.or-text {
+    margin-bottom: 11px;
+
+    color: #8a9bad;
+
+    font-size: 14px;
+}
+
+.supported {
+    margin-top: 11px;
+
+    color: #91a2b4;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   18. BROWSE BUTTON
+   ========================================================= */
+
+.browse-btn {
+    padding: 12px 29px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1678e9,
+            #1264d1
+        );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.browse-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #106ddd,
+            #0d5dc5
+        );
+
+    box-shadow:
+        0 5px 12px rgba(18, 105, 220, 0.22);
+}
+
+
+/* =========================================================
+   19. SELECTED FILE
+   ========================================================= */
+
+.selected-file {
+    width: 100%;
+
+    display: none;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 16px;
+
+    padding: 13px;
+
+    background-color: #f5f9fe;
+
+    border:
+        1px solid #dce8f4;
+
+    border-radius: 7px;
+}
+
+.selected-file.show {
+    display: flex;
+}
+
+.file-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffe9e9;
+
+    border-radius: 6px;
+
+    color: #e63232;
+
+    font-size: 20px;
+}
+
+.file-details {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.file-details strong {
+    max-width: 700px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: #2a4d70;
+
+    font-size: 14px;
+}
+
+.file-details span {
+    color: #8397ad;
+
+    font-size: 12px;
+}
+
+.remove-file {
+    padding: 7px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #8295a9;
+
+    cursor: pointer;
+
+    font-size: 17px;
+}
+
+.remove-file:hover {
+    color: #e33b3b;
+}
+
+
+/* =========================================================
+   20. FORM
+   ========================================================= */
+
+#uploadForm {
+    margin-top: 22px;
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 24px;
+
+    row-gap: 21px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.form-group label {
+    color: #294c6d;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-group label span {
+    color: #e33d3d;
+}
+
+
+/* =========================================================
+   21. INPUTS AND SELECTS
+   ========================================================= */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+
+    border:
+        1px solid #d5e2ee;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background-color: #ffffff;
+
+    color: #425f7b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #9aaabd;
+
+    font-size: 13px;
+}
+
+.form-group select {
+    color: #8295aa;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #438fe5;
+
+    box-shadow:
+        0 0 0 3px rgba(18, 109, 229, 0.08);
+}
+
+
+/* =========================================================
+   22. UPLOAD DOCUMENT BUTTON
+   ========================================================= */
+
+.upload-btn {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 22px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1478ea,
+            #1265d3
+        );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.upload-btn i {
+    margin-right: 9px;
+
+    font-size: 14px;
+}
+
+.upload-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #106cdb,
+            #0d5bc0
+        );
+
+    box-shadow:
+        0 6px 15px rgba(18, 105, 220, 0.22);
+}
+
+.upload-btn:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
+   23. TOAST MESSAGE
+   ========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    background-color: #092f68;
+
+    color: #ffffff;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+
+    z-index: 3000;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   24. LARGE SCREEN
+   ========================================================= */
+
+@media screen and (min-width: 1400px) {
+
+    .page-content {
+        padding: 32px 30px 50px;
+    }
+
+    .page-title h1 {
+        font-size: 32px;
+    }
+
+    .page-title p {
+        font-size: 15px;
+    }
+
+    .drop-area {
+        height: 275px;
+    }
+}
+
+
+/* =========================================================
+   25. TABLET
+   ========================================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .search-box {
+        width: 400px;
+    }
+
+    .upload-card {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   26. SMALL TABLET
+   ========================================================= */
+
+@media screen and (max-width: 850px) {
+
+    .sidebar {
+        width: 82px;
+    }
+
+    .logo-section {
+        justify-content: center;
+
+        padding: 15px;
+    }
+
+    .logo-text {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+
+        padding: 0;
+    }
+
+    .nav-item span {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 82px;
+    }
+
+    .search-box {
+        width: 350px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   27. MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 650px) {
+
+    .sidebar {
+        width: 65px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+    }
+
+    .topbar {
+        height: 70px;
+
+        padding: 0 15px;
+    }
+
+    .search-box {
+        width: 100%;
+
+        max-width: 280px;
+    }
+
+    .page-content {
+        padding: 22px 15px 35px;
+    }
+
+    .page-title {
+        margin-bottom: 20px;
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    .page-title p {
+        font-size: 14px;
+    }
+
+    .upload-card {
+        padding: 16px;
+    }
+
+    .drop-area {
+        height: 220px;
+    }
+
+    .drop-area h3 {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 46px;
+        font-size: 13px;
+    }
+
+    .upload-btn {
+        height: 48px;
+        font-size: 14px;
+    }
+}

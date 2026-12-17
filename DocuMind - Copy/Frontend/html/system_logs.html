@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - System Audit Logs</title>
+
+    <!-- Google Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student_dash.css">
+    <link rel="stylesheet" href="../css/system_logs.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav"></nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="logSearchInput" placeholder="Filter log entries by user or activity...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="profile-button" id="profileButton">
+                    <div class="profile-avatar" style="background:#0f172a; color:#fff;">LOG</div>
+                    <div class="profile-info">
+                        <strong>Audit Console</strong>
+                        <span>System Logs</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content" style="padding: 24px;">
+            <div class="sl-header">
+                <div>
+                    <h1><i class="fa-solid fa-list-check" style="color:#4f46e5;"></i> System Activity & Audit Logs</h1>
+                    <p>Real-time audit log of document uploads, authentication events, and role access changes.</p>
+                </div>
+            </div>
+
+            <div class="documents-table-wrapper">
+                <table class="documents-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User / SIS ID</th>
+                            <th>Action Event</th>
+                            <th>Category</th>
+                            <th>IP Address</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #888; padding: 24px;">
+                                Loading system audit logs...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/system_logs.js"></script>
+</body>
+
+</html>

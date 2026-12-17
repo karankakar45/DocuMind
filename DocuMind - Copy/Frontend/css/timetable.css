@@ -1,0 +1,86 @@
+/* =========================================================
+   DOCUMIND - TIMETABLE STANDALONE PAGE CSS
+   ========================================================= */
+
+.tt-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.tt-days-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.tt-day {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tt-day.active {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #4f46e5;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+}
+
+.tt-schedule-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tt-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.tt-time {
+    font-weight: 700;
+    color: #4f46e5;
+    font-size: 14px;
+    background: #eef2ff;
+    padding: 8px 16px;
+    border-radius: 10px;
+}
+
+.tt-details h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.tt-details p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.tt-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tt-badge.active { background: #dbeafe; color: #1e40af; }
+.tt-badge.lab { background: #f3e8ff; color: #6b21a8; }

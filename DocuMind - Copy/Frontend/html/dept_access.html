@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - Department & Class Access</title>
+
+    <!-- Google Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student_dash.css">
+    <link rel="stylesheet" href="../css/modals.css">
+    <link rel="stylesheet" href="../css/dept_access.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav"></nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search department permissions or class access...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="profile-button" id="profileButton">
+                    <div class="profile-avatar" style="background:#0f172a; color:#fff;">DA</div>
+                    <div class="profile-info">
+                        <strong>Department Access</strong>
+                        <span>Admin Console</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content" style="padding: 24px;">
+            <div class="da-header">
+                <div>
+                    <h1><i class="fa-solid fa-users-gear" style="color:#4f46e5;"></i> Department & Class Access Control</h1>
+                    <p>Assign HODs, Faculty, and class permissions across university academic departments.</p>
+                </div>
+            </div>
+
+            <!-- ASSIGN HOD / FACULTY FORM -->
+            <section class="da-card" style="margin-bottom:24px;">
+                <h3>Assign HOD / Faculty to Department</h3>
+                <form onsubmit="event.preventDefault(); assignDeptAccess();">
+                    <div class="da-form-grid">
+                        <div>
+                            <label>Faculty / HOD Member *</label>
+                            <select id="facultyMemberSelect">
+                                <option value="Dr. S. K. Deshmukh (HOD)">Dr. S. K. Deshmukh (HOD)</option>
+                                <option value="Prof. A. R. Sharma (Faculty)">Prof. A. R. Sharma (Faculty)</option>
+                                <option value="Prof. V. K. Patil (Faculty)">Prof. V. K. Patil (Faculty)</option>
+                                <option value="Dr. S. Mehta (Faculty)">Dr. S. Mehta (Faculty)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Assigned Department *</label>
+                            <select id="targetDeptSelect">
+                                <option value="Computer Science (CSE)">Computer Science & Engineering (CSE)</option>
+                                <option value="Information Tech (IT)">Information Technology (IT)</option>
+                                <option value="Electronics (ECE)">Electronics & Communication (ECE)</option>
+                                <option value="Mechanical (MECH)">Mechanical Engineering (MECH)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Assigned Class Access</label>
+                            <select id="targetClassSelect">
+                                <option value="All Department Classes">All Department Classes</option>
+                                <option value="TY CSE Only">TY CSE Only</option>
+                                <option value="SY CSE Only">SY CSE Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="da-submit-btn">Save Department Assignment</button>
+                </form>
+            </section>
+
+            <!-- DEPARTMENT OVERVIEW CARDS -->
+            <div class="da-grid">
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(1, 'Computer Science & Engineering', 'CSE')" title="Click to view all faculty and students in CSE">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Computer Science & Engineering (CSE)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: CSE</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">128</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">12</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">42</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(2, 'Information Technology', 'IT')" title="Click to view all faculty and students in IT">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Information Technology (IT)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: IT</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">96</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">8</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">28</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(3, 'Electronics & Communication', 'ECE')" title="Click to view all faculty and students in ECE">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Electronics & Communication (ECE)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: ECE</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">84</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">7</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">19</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(4, 'Mechanical Engineering', 'ME')" title="Click to view all faculty and students in ME">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Mechanical Engineering (ME)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: ME</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">110</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">10</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">31</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(5, 'Civil Engineering', 'Civil')" title="Click to view all faculty and students in Civil">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Civil Engineering (Civil)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: Civil</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">75</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">6</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">15</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="da-dept-card" style="cursor: pointer; transition: all 0.22s ease;" onclick="openDepartmentMembersModal(6, 'Hotel Management & Hospitality', 'HM')" title="Click to view all faculty and students in HM">
+                    <div class="da-dept-head">
+                        <div>
+                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:18px;">Hotel Management & Hospitality (HM)</h3>
+                            <p style="margin:0; font-size:13px; color:#64748b;">Assigned Department Code: HM</p>
+                        </div>
+                        <span class="da-badge green">Active</span>
+                    </div>
+                    <hr style="margin: 14px 0; border:0; border-top: 1px solid #f1f5f9;">
+                    <div class="da-dept-stats" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">60</strong> Students</span>
+                        <span style="font-size:13px; color:#475569;"><strong style="color:#0f172a; font-weight:700;">5</strong> Faculty</span>
+                        <span style="font-size:13px; color:#4f46e5; font-weight:600;"><i class="fa-solid fa-folder-open"></i> <strong style="font-weight:700;">12</strong> Docs</span>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <span style="font-size:12px; font-weight:700; color:#0084ff; display:inline-flex; align-items:center; gap:4px;">
+                            View Members & Access <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/dept_access.js"></script>
+</body>
+
+</html>

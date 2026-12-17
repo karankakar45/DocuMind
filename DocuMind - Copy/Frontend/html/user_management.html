@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - User Management</title>
+
+    <!-- Google Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student_dash.css">
+    <link rel="stylesheet" href="../css/user_management.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav"></nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="userSearchInput" placeholder="Search users by SIS ID, Name or Email...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="profile-button" id="profileButton">
+                    <div class="profile-avatar" style="background:#0f172a; color:#fff;">UM</div>
+                    <div class="profile-info">
+                        <strong>User Management</strong>
+                        <span>Admin Access</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content" style="padding: 24px;">
+            <div class="um-header">
+                <div>
+                    <h1><i class="fa-solid fa-users" style="color:#4f46e5;"></i> User Management System</h1>
+                    <p>View, filter, and manage registered Students, Faculty, HODs, and Administrators.</p>
+                </div>
+
+                <button class="um-add-btn" onclick="toggleAddUserForm()">
+                    <i class="fa-solid fa-plus"></i> Add New User
+                </button>
+            </div>
+
+            <!-- ADD USER FORM (Collapsible) -->
+            <section class="um-add-card" id="addUserCard" style="display:none; margin-bottom:24px;">
+                <h3>Create User Account</h3>
+                <form onsubmit="event.preventDefault(); addNewUser();">
+                    <div class="um-form-grid">
+                        <div>
+                            <label>SIS ID *</label>
+                            <input type="text" id="newSisId" placeholder="e.g. CSE12345" required />
+                        </div>
+                        <div>
+                            <label>Full Name *</label>
+                            <input type="text" id="newName" placeholder="e.g. Rahul Sharma" required />
+                        </div>
+                        <div>
+                            <label>Email Address *</label>
+                            <input type="email" id="newEmail" placeholder="e.g. rahul@college.edu" required />
+                        </div>
+                        <div>
+                            <label>Default Password *</label>
+                            <input type="password" id="newPassword" placeholder="Set default password" required />
+                        </div>
+                        <div>
+                            <label>Role *</label>
+                            <select id="newRole">
+                                <option value="STUDENT">Student</option>
+                                <option value="FACULTY">Faculty</option>
+                                <option value="HOD">HOD</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Department</label>
+                            <select id="newDept">
+                                <option value="1">Computer Science (CSE)</option>
+                                <option value="2">Information Technology (IT)</option>
+                                <option value="3">Electronics & Telecom (ECE)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Class / Year</label>
+                            <input type="text" id="newClass" placeholder="e.g. TY CSE, SE IT, Year 3..." />
+                        </div>
+                    </div>
+                    <div style="margin-top:16px; display:flex; gap:12px;">
+                        <button type="submit" style="background:#4f46e5; color:#fff; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer;">Save User Account</button>
+                        <button type="button" onclick="toggleAddUserForm()" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- USERS TABLE -->
+            <div class="documents-table-wrapper">
+                <table class="documents-table">
+                    <thead>
+                        <tr>
+                            <th>SIS ID</th>
+                            <th>Name & Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Class</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #888; padding: 24px;">
+                                Loading users from PostgreSQL database...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/user_management.js"></script>
+</body>
+
+</html>

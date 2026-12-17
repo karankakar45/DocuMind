@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - Class Timetable</title>
+
+    <!-- Google Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student_dash.css">
+    <link rel="stylesheet" href="../css/timetable.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav"></nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search timetable by subject or professor...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="profile-button" id="profileButton">
+                    <div class="profile-avatar" style="background:#4f46e5; color:#fff;">TT</div>
+                    <div class="profile-info">
+                        <strong>TY CSE Timetable</strong>
+                        <span>Sem V Schedule</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content" style="padding: 24px;">
+            <div class="welcome-section" style="margin-bottom:24px;">
+                <h1><i class="fa-regular fa-calendar" style="color:#4f46e5;"></i> Class Timetable Schedule</h1>
+                <p>Weekly lecture timetable for TY CSE (Computer Science & Engineering Department)</p>
+            </div>
+
+            <div class="tt-container">
+                <div class="tt-days-bar">
+                    <button class="tt-day active" onclick="selectDay(this, 'Mon')">Monday</button>
+                    <button class="tt-day" onclick="selectDay(this, 'Tue')">Tuesday</button>
+                    <button class="tt-day" onclick="selectDay(this, 'Wed')">Wednesday</button>
+                    <button class="tt-day" onclick="selectDay(this, 'Thu')">Thursday</button>
+                    <button class="tt-day" onclick="selectDay(this, 'Fri')">Friday</button>
+                </div>
+
+                <div class="tt-schedule-grid" id="scheduleGrid">
+                    <div class="tt-card">
+                        <div class="tt-time">09:15 AM - 10:15 AM</div>
+                        <div class="tt-details">
+                            <h3>Database Management Systems</h3>
+                            <p><i class="fa-solid fa-location-dot"></i> Classroom 302 · Prof. A. R. Sharma</p>
+                        </div>
+                        <span class="tt-badge active">Lecture</span>
+                    </div>
+
+                    <div class="tt-card">
+                        <div class="tt-time">10:15 AM - 11:15 AM</div>
+                        <div class="tt-details">
+                            <h3>Computer Networks & Security</h3>
+                            <p><i class="fa-solid fa-location-dot"></i> Classroom 305 · Prof. V. K. Patil</p>
+                        </div>
+                        <span class="tt-badge active">Lecture</span>
+                    </div>
+
+                    <div class="tt-card">
+                        <div class="tt-time">11:30 AM - 01:30 PM</div>
+                        <div class="tt-details">
+                            <h3>Web Technologies Practical Lab</h3>
+                            <p><i class="fa-solid fa-laptop-code"></i> Computer Lab 4 · Dr. S. Mehta</p>
+                        </div>
+                        <span class="tt-badge lab">Practical</span>
+                    </div>
+
+                    <div class="tt-card">
+                        <div class="tt-time">02:15 PM - 03:15 PM</div>
+                        <div class="tt-details">
+                            <h3>Artificial Intelligence</h3>
+                            <p><i class="fa-solid fa-location-dot"></i> Classroom 302 · Prof. R. Deshmukh</p>
+                        </div>
+                        <span class="tt-badge active">Lecture</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/timetable.js"></script>
+</body>
+
+</html>

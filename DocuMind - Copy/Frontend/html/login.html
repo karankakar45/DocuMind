@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - AI-Powered Document Intelligence</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-regular fa-file-lines"></i>
+                <span class="brain-symbol">✦</span>
+            </div>
+            <div class="brand-text">
+                <h1>DocuMind</h1>
+                <p>AI-Powered Document Intelligence</p>
+            </div>
+        </div>
+
+        <div class="help">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Need help?</span>
+            <a href="#" id="contactAdmin">Contact Admin</a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="main-container">
+
+        <!-- ================= LEFT HERO SECTION ================= -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>
+                    Your Documents.<br>
+                    Our AI. <span>Better Answers.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Upload, search and get instant answers from your college documents with the power of AI, OCR and RAG.
+                </p>
+
+                <!-- FEATURE 1 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Smart Search</h3>
+                        <p>Find information from PDFs, scanned documents and images.</p>
+                    </div>
+                </div>
+
+                <!-- FEATURE 2 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>AI-Powered Answers</h3>
+                        <p>Get accurate, context-aware responses using RAG and LLMs.</p>
+                    </div>
+                </div>
+
+                <!-- FEATURE 3 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Secure & Reliable</h3>
+                        <p>Your data stays safe and accessible only to authorized users.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOCUMENT ILLUSTRATION -->
+            <div class="illustration">
+                <div class="circle-bg"></div>
+
+                <!-- Back document -->
+                <div class="document document-back">
+                    <div class="line"></div>
+                    <div class="line short"></div>
+                    <div class="line"></div>
+                    <div class="line short"></div>
+                </div>
+
+                <!-- Main document -->
+                <div class="document document-main">
+                    <div class="pdf-label">PDF</div>
+                    <div class="doc-line"></div>
+                    <div class="doc-line"></div>
+                    <div class="doc-line small"></div>
+                    <div class="doc-line"></div>
+                    <div class="doc-line small"></div>
+                </div>
+
+                <!-- Image -->
+                <div class="image-card">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+
+                <!-- Search -->
+                <div class="search-circle">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <!-- Slogan -->
+            <div class="slogan">
+                <span>Smarter Search</span><br>
+                <span>for a Brighter Future</span>
+                <div class="underline"></div>
+            </div>
+        </section>
+
+        <!-- ================= RIGHT LOGIN BOX SECTION ================= -->
+        <section class="login-section">
+            <div class="login-card">
+
+                <!-- TOP LOGO & BRANDING INSIDE CARD -->
+                <div class="brand-header">
+                    <div class="logo-badge">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h1 class="brand-title">DOCU<span>MIND</span></h1>
+                    <div class="badge-tagline">
+                        <span class="ai-badge">AI-Powered</span>
+                        <span class="sub-tagline">Document Intelligence</span>
+                    </div>
+                </div>
+
+                <!-- ROLE SELECTOR -->
+                <div class="role-selector" id="roleSelector">
+                    <button type="button" class="role-btn active" data-role="student">
+                        <i class="fa-solid fa-user-graduate"></i> Student
+                    </button>
+                    <button type="button" class="role-btn" data-role="faculty">
+                        <i class="fa-solid fa-chalkboard-user"></i> Faculty
+                    </button>
+                    <button type="button" class="role-btn" data-role="admin">
+                        <i class="fa-solid fa-user-gear"></i> Admin
+                    </button>
+                    <button type="button" class="role-btn" data-role="superadmin">
+                        <i class="fa-solid fa-shield-halved"></i> Superadmin
+                    </button>
+                </div>
+
+                <!-- INPUT: SIS ID / EMAIL -->
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="email" placeholder="Enter your SIS ID or email" autocomplete="username">
+                    </div>
+                    <small class="error" id="emailError"></small>
+                </div>
+
+                <!-- INPUT: PASSWORD -->
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="error" id="passwordError"></small>
+
+                    <div class="forgot-password">
+                        <a href="forgot_password.html" id="forgotPassword">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <!-- LOG IN BUTTON -->
+                <button class="login-button" id="loginButton" type="button">
+                    <span id="loginText">Log In</span>
+                </button>
+
+                <!-- DIVIDER -->
+                <div class="divider">
+                    <span class="line"></span>
+                    <span class="divider-text">Or continue with</span>
+                    <span class="line"></span>
+                </div>
+
+                <!-- GOOGLE LOGIN -->
+                <div class="google-button" id="googleButtonContainer" aria-live="polite">
+                    Loading Google Sign-In...
+                </div>
+
+                <!-- FOOTER -->
+                <p class="admin-text">
+                    Don't have an account? <a href="#" id="contactAdminBottom">Contact Admin</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Login successful</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+
+</html>

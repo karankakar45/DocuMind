@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - Faculty & HOD Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student_dash.css">
+    <link rel="stylesheet" href="../css/faculty_dash.css">
+    <link rel="stylesheet" href="../css/modals.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Faculty & HOD Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="Dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="Documents">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Department Docs</span>
+            </a>
+            <a href="#" class="nav-item" data-page="Ask AI">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Ask AI</span>
+            </a>
+            <a href="#" class="nav-item" data-page="Students">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Dept Students</span>
+            </a>
+            <a href="#" class="nav-item" data-page="Syllabus">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Syllabus</span>
+            </a>
+            <a href="#" class="nav-item" data-page="Profile">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search department documents or students...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="top-divider"></div>
+                <button class="profile-button" id="profileButton">
+                    <div class="profile-avatar" style="background:#4f46e5; color:#fff;">AS</div>
+                    <div class="profile-info">
+                        <strong>Prof. A. R. Sharma</strong>
+                        <span>HOD / Faculty · CSE Dept</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <div class="dropdown-avatar" style="background:#4f46e5; color:#fff;">AS</div>
+                        <div>
+                            <strong>Prof. A. R. Sharma</strong>
+                            <span>CSE Department HOD</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a href="profile.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="#" id="dropdownLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h1>Welcome, Prof. Sharma! 👋</h1>
+                <p>Computer Science & Engineering Department Overview & Academic Resources.</p>
+            </section>
+
+            <!-- STATS CARDS -->
+            <section class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon blue"><i class="fa-solid fa-building"></i></div>
+                    <div class="info-details">
+                        <span>Department</span>
+                        <strong>CSE</strong>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon green"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="info-details">
+                        <span>Total Students</span>
+                        <strong>128 Students</strong>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon purple"><i class="fa-regular fa-file-lines"></i></div>
+                    <div class="info-details">
+                        <span>Dept Documents</span>
+                        <strong>42 Files</strong>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon orange"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="info-details">
+                        <span>Faculty Staff</span>
+                        <strong>12 Members</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK ACCESS -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <h2>Faculty Actions</h2>
+                </div>
+
+                <div class="quick-grid">
+                    <button class="quick-card" data-action="documents">
+                        <div class="quick-card-top">
+                            <div class="quick-icon blue-bg"><i class="fa-regular fa-folder"></i></div>
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+                        </div>
+                        <h3>Department Docs</h3>
+                        <p>Access notes, question papers & lab guides.</p>
+                    </button>
+
+                    <button class="quick-card" data-action="ai">
+                        <div class="quick-card-top">
+                            <div class="quick-icon green-bg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+                        </div>
+                        <h3>Ask AI Assistant</h3>
+                        <p>Instant answers on department course files.</p>
+                    </button>
+
+                    <button class="quick-card" data-action="upload">
+                        <div class="quick-card-top">
+                            <div class="quick-icon orange-bg"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+                        </div>
+                        <h3>Upload Document</h3>
+                        <p>Upload new PDF notes & circulars.</p>
+                    </button>
+
+                    <button class="quick-card" data-action="syllabus">
+                        <div class="quick-card-top">
+                            <div class="quick-icon purple-bg"><i class="fa-solid fa-book-open"></i></div>
+                            <i class="fa-solid fa-arrow-right arrow"></i>
+                        </div>
+                        <h3>Syllabus</h3>
+                        <p>View subject syllabus & unit breakdowns.</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- RECENT DEPARTMENT DOCUMENTS -->
+            <section class="section-block recent-section">
+                <div class="section-heading documents-heading">
+                    <h2>Department Documents (CSE)</h2>
+                    <a href="document.html" id="viewAll">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="documents-table-wrapper">
+                    <table class="documents-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Class</th>
+                                <th>Uploaded By</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #888; padding: 24px;">
+                                    Loading department documents from PostgreSQL database...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastText">Notification</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/faculty_dash.js"></script>
+</body>
+
+</html>

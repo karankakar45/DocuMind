@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DocuMind - Documents</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Documents CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/document.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="logo-text">
+
+                <h2>DocuMind</h2>
+
+                <p>Your Documents, Smarter</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item active">
+
+                <i class="fa-regular fa-file-lines"></i>
+
+                <span>Documents</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-regular fa-user"></i>
+
+                <span>User Management</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>Department &amp; Class</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span>Timetable</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <span>Syllabus</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>AI Query History</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item logout">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             PAGE HEADER
+             ================================================= -->
+
+        <section class="page-header">
+
+            <div>
+
+                <h1>Documents</h1>
+
+                <p>
+                    Manage and access all uploaded documents.
+                </p>
+
+            </div>
+
+
+            <button
+                class="upload-button"
+                id="uploadButton"
+                style="display: none;"
+            >
+                <i class="fa-solid fa-plus"></i>
+                Upload
+            </button>
+            <script>
+                (function() {
+                    const r = (localStorage.getItem("documind_user_role") || "").toLowerCase();
+                    const b = document.getElementById("uploadButton");
+                    if (b && ["admin", "superadmin", "faculty", "hod"].includes(r)) {
+                        b.style.display = "inline-flex";
+                    }
+                })();
+            </script>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SEARCH
+             ================================================= -->
+
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search documents..."
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FILTERS
+             ================================================= -->
+
+        <section class="filters-section">
+
+
+            <!-- Department -->
+
+            <div class="filter-group">
+
+                <label>
+                    Department <span>*</span>
+                </label>
+
+                <select id="departmentFilter">
+
+                    <option value="all">
+                        All Departments
+                    </option>
+
+                    <option value="CSE">
+                        CSE
+                    </option>
+
+                    <option value="HM">
+                        HM
+                    </option>
+
+                    <option value="IT">
+                        IT
+                    </option>
+
+                    <option value="ECE">
+                        ECE
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Class -->
+
+            <div class="filter-group">
+
+                <label>
+                    Class
+                </label>
+
+                <select id="classFilter">
+
+                    <option value="all">
+                        All Classes
+                    </option>
+
+                    <option value="TY CSE">
+                        TY CSE
+                    </option>
+
+                    <option value="SE CSE">
+                        SE CSE
+                    </option>
+
+                    <option value="SY CSE">
+                        SY CSE
+                    </option>
+
+                    <option value="TY HM">
+                        TY HM
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Type -->
+
+            <div class="filter-group">
+
+                <label>
+                    Type
+                </label>
+
+                <select id="typeFilter">
+
+                    <option value="all">
+                        All Types
+                    </option>
+
+                    <option value="PDF">
+                        PDF
+                    </option>
+
+                    <option value="DOCX">
+                        DOCX
+                    </option>
+
+                    <option value="PPT">
+                        PPT
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DOCUMENT TABLE
+             ================================================= -->
+
+        <section class="documents-card">
+
+            <div class="table-container">
+
+                <table id="documentsTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Title</th>
+
+                            <th>Department</th>
+
+                            <th>Class</th>
+
+                            <th>Assigned To</th>
+
+                            <th>Type</th>
+
+                            <th>Uploaded On</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="documentsBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #888; padding: 24px;">
+                                Loading documents from PostgreSQL database...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE FOOTER
+                 ================================================= -->
+
+            <div class="table-footer">
+
+                <span
+                    class="document-count"
+                    id="documentCount"
+                >
+                    Showing 1-5 of 28
+                </span>
+
+
+                <div class="pagination">
+
+                    <button
+                        class="page-button previous"
+                        id="previousPage"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+
+                    <button
+                        class="page-button active"
+                    >
+                        1
+                    </button>
+
+
+                    <button class="page-button">
+                        2
+                    </button>
+
+
+                    <button class="page-button">
+                        3
+                    </button>
+
+
+                    <button class="page-button">
+                        4
+                    </button>
+
+
+                    <button class="page-button">
+                        5
+                    </button>
+
+
+                    <button
+                        class="page-button next"
+                        id="nextPage"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/document.js"></script>
+
+</body>
+
+</html>

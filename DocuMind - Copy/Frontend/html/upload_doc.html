@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind - Upload Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../css/upload_doc.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Document Intelligence</p>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+            <a href="admin_dash.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item active">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-user"></i>
+                <span>User Management</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Department & Class</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Timetable</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Syllabus</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI Query History</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item" id="logoutBtn">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    id="searchInput"
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="profile-button" id="profileButton">
+
+                    <div class="admin-avatar">
+                        AD
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>Admin</strong>
+
+                        <span>System Admin</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+
+                <!-- Profile dropdown -->
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-header">
+
+                        <div class="dropdown-avatar">
+                            AD
+                        </div>
+
+                        <div>
+
+                            <strong>Admin</strong>
+
+                            <span>System Admin</span>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <a href="profile.html">
+                        <i class="fa-regular fa-user"></i>
+                        Profile
+                    </a>
+
+                    <a href="profile.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+
+                    <a href="#" id="dropdownLogout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE CONTENT ================= -->
+
+        <div class="page-content">
+
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-title">
+
+                <h1>Upload Document</h1>
+
+                <p>
+                    Add a new document to the DocuMind system.
+                </p>
+
+            </div>
+
+
+            <!-- ================= UPLOAD CARD ================= -->
+
+            <section class="upload-card">
+
+
+                <!-- DROP AREA -->
+
+                <div
+                    class="drop-area"
+                    id="dropArea"
+                >
+
+                    <div class="upload-icon">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Drag & drop your PDF file here
+                    </h3>
+
+
+                    <span class="or-text">
+                        or
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="browse-btn"
+                        id="browseBtn"
+                    >
+                        Browse File
+                    </button>
+
+
+                    <p class="supported">
+                        Supported format: PDF (Max 10MB)
+                    </p>
+
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                </div>
+
+
+                <!-- FILE INFORMATION -->
+
+                <div
+                    class="selected-file"
+                    id="selectedFile"
+                >
+
+                    <div class="file-icon">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                    </div>
+
+                    <div class="file-details">
+
+                        <strong id="fileName">
+                            document.pdf
+                        </strong>
+
+                        <span id="fileSize">
+                            0 KB
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="removeFile"
+                        class="remove-file"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- ================= FORM ================= -->
+
+                <form id="uploadForm">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- DOCUMENT TITLE -->
+
+                        <div class="form-group">
+
+                            <label for="documentTitle">
+                                Document Title
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="documentTitle"
+                                placeholder="Enter document title"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="form-group">
+
+                            <label for="department">
+                                Department
+                                <span>*</span>
+                            </label>
+
+                            <select
+                                id="department"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Department
+                                </option>
+
+                                <option value="CSE">
+                                    Computer Science & Engineering
+                                </option>
+
+                                <option value="IT">
+                                    Information Technology
+                                </option>
+
+                                <option value="ECE">
+                                    Electronics & Communication
+                                </option>
+
+                                <option value="ME">
+                                    Mechanical Engineering
+                                </option>
+
+                                <option value="Civil">
+                                    Civil Engineering
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- CLASS -->
+
+                        <div class="form-group">
+
+                            <label for="className">
+                                Class / Year
+                            </label>
+
+                            <select id="className">
+
+                                <option value="">
+                                    Select Class
+                                </option>
+
+                                <option value="FY CSE">
+                                    FY CSE
+                                </option>
+
+                                <option value="SY CSE">
+                                    SY CSE
+                                </option>
+
+                                <option value="TY CSE">
+                                    TY CSE
+                                </option>
+
+                                <option value="Final Year CSE">
+                                    Final Year CSE
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ACCESS TYPE -->
+
+                        <div class="form-group">
+
+                            <label for="accessType">
+                                Access Type
+                            </label>
+
+                            <select id="accessType">
+
+                                <option value="">
+                                    Select Access Type
+                                </option>
+
+                                <option value="all">
+                                    All Students
+                                </option>
+
+                                <option value="department">
+                                    Department
+                                </option>
+
+                                <option value="class">
+                                    Specific Class
+                                </option>
+
+                                <option value="faculty">
+                                    Faculty Only
+                                </option>
+
+                                <option value="admin">
+                                    Admin Only
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SPECIFIC STUDENT (OPTIONAL) -->
+
+                        <div class="form-group">
+
+                            <label for="studentSelect">
+                                Assign to Specific Student <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Optional)</span>
+                            </label>
+
+                            <select id="studentSelect">
+
+                                <option value="">
+                                    All Students (Unrestricted)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UPLOAD BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="upload-btn"
+                    >
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        Upload Document
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastText">
+            Document uploaded successfully
+        </span>
+
+    </div>
+
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/upload_doc.js"></script>
+
+</body>
+
+</html>

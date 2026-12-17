@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind - Syllabus</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../css/syllabus.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>DocuMind</h2>
+                <p>Intelligent Insights</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Ask AI</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-user"></i>
+                <span>User Management</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Department &amp; Class</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Timetable</span>
+            </a>
+
+            <a href="#" class="nav-item active">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Syllabus</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>AI Query History</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item logout">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Syllabus</h1>
+
+                <p>
+                    Access subject syllabus and academic resources.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FILTER AREA ================= -->
+
+        <section class="filter-card">
+
+            <div class="filter-group">
+
+                <label>
+                    Department
+                </label>
+
+                <select id="departmentSelect">
+
+                    <option value="CSE">
+                        TY CSE
+                    </option>
+
+                    <option value="IT">
+                        TY IT
+                    </option>
+
+                    <option value="ECE">
+                        TY ECE
+                    </option>
+
+                    <option value="ME">
+                        TY Mechanical
+                    </option>
+
+                    <option value="CE">
+                        TY Civil
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label>
+                    Class
+                </label>
+
+                <select id="classSelect">
+
+                    <option value="sem2">
+                        Sem-II
+                    </option>
+
+                    <option value="sem1">
+                        Sem-I
+                    </option>
+
+                    <option value="sem3">
+                        Sem-III
+                    </option>
+
+                    <option value="sem4">
+                        Sem-IV
+                    </option>
+
+                    <option value="sem5">
+                        Sem-V
+                    </option>
+
+                    <option value="sem6">
+                        Sem-VI
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="download-all"
+                id="downloadAll"
+            >
+
+                <i class="fa-solid fa-download"></i>
+
+                <span>Download All</span>
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= SYLLABUS TABLE ================= -->
+
+        <section class="syllabus-card">
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Subject</th>
+
+                            <th>Semester</th>
+
+                            <th>Units</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="syllabusBody">
+
+                        <tr>
+
+                            <td class="subject-name">
+                                DBMS
+                            </td>
+
+                            <td>
+                                Sem-II
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="download-button"
+                                    data-subject="DBMS"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    <span>Download</span>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="subject-name">
+                                Computer Networks
+                            </td>
+
+                            <td>
+                                Sem-II
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="download-button"
+                                    data-subject="Computer Networks"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    <span>Download</span>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="subject-name">
+                                Web Technologies
+                            </td>
+
+                            <td>
+                                Sem-II
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="download-button"
+                                    data-subject="Web Technologies"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    <span>Download</span>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="subject-name">
+                                Artificial Intelligence
+                            </td>
+
+                            <td>
+                                Sem-II
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="download-button"
+                                    data-subject="Artificial Intelligence"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    <span>Download</span>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="subject-name">
+                                Data Structures
+                            </td>
+
+                            <td>
+                                Sem-II
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="download-button"
+                                    data-subject="Data Structures"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    <span>Download</span>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/modals.js"></script>
+    <script src="../js/syllabus.js"></script>
+
+</body>
+
+</html>
